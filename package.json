@@ -1,0 +1,21 @@
+{
+  "name": "incident-war-room",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:shop": "npm --workspace=@war-room/shop run dev",
+    "dev:api": "npm --workspace=@war-room/api run dev",
+    "dev:ui": "npm --workspace=@war-room/ui run dev",
+    "seed:rag": "npm --workspace=@war-room/api run seed:rag",
+    "eval": "npx tsx eval/runEval.ts",
+    "build": "npm run build --workspaces --if-present"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

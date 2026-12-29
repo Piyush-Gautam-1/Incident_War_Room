@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: incident-war-room-shop
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build --workspace=@war-room/shared && npm run build --workspace=@war-room/shop
+    startCommand: npm run start --workspace=@war-room/shop
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: SHOP_PORT
+        value: 4001
+
+  - type: web
+    name: incident-war-room-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build --workspace=@war-room/shared && npm run build --workspace=@war-room/api
+    startCommand: npm run start --workspace=@war-room/api
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_EMBEDDING_MODEL
+        value: gemini-embedding-001
+      - key: SHOP_BASE_URL
+        sync: false
+      - key: WAR_ROOM_PORT
+        value: 4002
+
+  - type: web
+    name: incident-war-room-ui
+    runtime: static
+    buildCommand: npm install && npm run build --workspace=@war-room/shared && npm run build --workspace=@war-room/ui
+    staticPublishPath: apps/war-room-ui/dist
+    envVars:
+      - key: VITE_WAR_ROOM_API_URL
+        sync: false
